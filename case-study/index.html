@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evergreen Tree Care · Case Study</title>
+<meta name="description" content="Case study: a premium one-page website for a fictional tree care company in Charlotte, NC.">
+<link rel="artifact-thumbnail" href="images/thumb.jpg">
+<style>
+/* VOICE: calm, assured studio write-up; facts over hype, the brand's own colours and type.
+   IDEA: a printed project folio for the client: cover, spec sheet, plates, notes.
+   PICTURE: the device mockups are the plates; a scrollable browser window shows the whole page.
+   COLOUR and TYPE: forest #1f3a2c, off-white #f7f4ee, beige, bark accent; Fraunces + Public Sans (the site's own).
+   LAYOUT: full-bleed cover band, narrow text column, wide plates, two-column notes that stack under 760px. */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--forest:#1f3a2c;--deep:#142820;--off:#f7f4ee;--beige:#e8dfcf;--sand:#d9cbb2;--sage:#8a9a7b;--moss:#4e6247;--muted:#4a5d4f;--bark:#9a5f2a;--soft:#f0c99a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--forest);font:17px/1.65 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+html[lang=en] .pt,html[lang=pt] .en{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.narrow{max-width:760px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(20,40,32,.92);backdrop-filter:blur(8px);color:var(--off)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;font-family:Fraunces;font-size:18px;text-decoration:none;margin-right:auto}
+.mark svg{width:18px;height:20px;color:var(--sage)}
+.lang{display:flex;border:1.5px solid rgba(247,244,238,.35);border-radius:99px;padding:3px}
+.lang button{font:600 13px "Public Sans";color:var(--off);background:none;border:0;border-radius:99px;padding:7px 12px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--off);color:var(--forest)}
+.live{font-weight:600;font-size:14px;color:var(--soft);text-underline-offset:3px;white-space:nowrap}
+/* cover */
+.cover{background:radial-gradient(circle at 85% 0,#2b4a39 0,var(--forest) 40%,var(--deep) 100%);color:var(--off);padding:clamp(48px,8vw,104px) 0 0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:18px}
+.cover h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.01em}
+.cover h1 em{font-style:italic;font-weight:400;color:#c9d6bd}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.55;color:#d3dbcc;max-width:38em;margin-top:22px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:44px 0 52px;padding-top:24px;border-top:1px solid rgba(247,244,238,.2)}
+.spec dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.spec dd{margin:0;font-size:15px;line-height:1.5}
+.cover-img{border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.25)}
+/* sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:14px}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:22px}
+h2 em{font-style:italic;font-weight:400;color:var(--moss)}
+.body p+p{margin-top:16px}
+.body p{color:var(--muted)}
+.body strong{color:var(--forest)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--sand);border-radius:6px;padding:24px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted);line-height:1.6}
+.card .tag{font-size:12px;font-weight:600;color:var(--bark);margin-bottom:10px;letter-spacing:.04em}
+.alt{background:var(--beige)}
+.dark{background:var(--deep);color:var(--off)}
+.dark .eyebrow{color:var(--sage)}.dark h2 em{color:#c9d6bd}.dark .body p{color:#d3dbcc}.dark .body strong{color:var(--off)}
+/* identity */
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:36px}
+.sw{border-radius:6px;overflow:hidden;border:1px solid rgba(31,58,44,.12);background:#fff}
+.sw i{display:block;height:96px}
+.sw div{padding:10px 12px;font-size:13px;line-height:1.4}
+.sw b{display:block;font-size:14px}
+.sw code{font-size:12px;color:var(--muted)}
+.type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.spec-type{background:#fff;border:1px solid var(--sand);border-radius:6px;padding:28px}
+.spec-type .big{font-size:clamp(44px,6vw,72px);line-height:1;margin:10px 0 14px}
+.spec-type.serif .big{font-family:Fraunces}.spec-type.serif .big em{font-style:italic;font-weight:400;color:var(--moss)}
+.spec-type.sans .big{font-family:"Public Sans";font-weight:600;letter-spacing:-.02em}
+.spec-type p{font-size:15px;color:var(--muted)}
+.spec-type small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+/* features */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feature+.feature{margin-top:clamp(56px,8vw,104px)}
+.feature.flip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.feature.flip .txt{order:2}
+.plate{border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,40,32,.45)}
+.feature h3{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.feature ul{margin:18px 0 0;padding:0;list-style:none}
+.feature li{position:relative;padding-left:22px;color:var(--muted);font-size:16px}
+.feature li+li{margin-top:8px}
+.feature li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--bark)}
+/* browser */
+.browser{margin-top:40px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#e9e4da}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#c9bfae}
+.chrome span{margin-left:14px;flex:1;max-width:420px;background:#f7f4ee;border-radius:99px;padding:5px 14px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewport{height:min(70vh,720px);overflow-y:auto;overscroll-behavior:contain;background:var(--off)}
+.viewport:focus-visible{outline:3px solid var(--soft);outline-offset:-3px}
+.hint{margin-top:14px;font-size:14px;color:var(--sage)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.stat{border-top:2px solid var(--forest);padding-top:16px}
+.stat b{display:block;font-family:Fraunces;font-weight:500;font-size:clamp(36px,4vw,48px);line-height:1;margin-bottom:8px}
+.stat span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.honest{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.honest div{padding:18px 20px;border-left:3px solid var(--bark);background:var(--off);border-radius:0 6px 6px 0;font-size:15px;color:var(--muted)}
+.honest b{color:var(--forest)}
+/* end */
+.end{text-align:center}
+.end h2{margin-inline:auto;max-width:16em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--bark);color:#fff}.btn.primary:hover{background:#824e20}
+.btn.ghost{border:1.5px solid var(--forest)}.btn.ghost:hover{background:var(--forest);color:var(--off)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--sand)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+a:focus-visible,button:focus-visible{outline:3px solid var(--bark);outline-offset:2px}
+@media (max-width:900px){.spec,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media (max-width:760px){.feature,.feature.flip{grid-template-columns:1fr}.feature.flip .txt{order:0}.type,.honest{grid-template-columns:1fr}.live{display:none}}
+@media (max-width:480px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{gap:16px}.mark span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 4 16h6L2 26h11v8h6v-8h11l-8-10h6z" fill="currentColor"/></svg><span><span class="en">Case study</span><span class="pt">Estudo de caso</span></span></a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="live" href="../"><span class="en">View live site →</span><span class="pt">Ver o site →</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="cover">
+    <div class="wrap">
+      <p class="kicker"><span class="en">Case study · Website design &amp; development</span><span class="pt">Estudo de caso · Design e desenvolvimento de site</span></p>
+      <h1>Evergreen <em>Tree Care</em></h1>
+      <p class="lead en">A premium one-page website for a tree care company in Charlotte, North Carolina, built to do one job well: turn visitors into estimate requests, on any device.</p>
+      <p class="lead pt">Um site premium de uma página para uma empresa de cuidados com árvores em Charlotte, Carolina do Norte, feito para cumprir bem uma missão: transformar visitantes em pedidos de orçamento, em qualquer aparelho.</p>
+      <dl class="spec">
+        <div><dt><span class="en">Client</span><span class="pt">Cliente</span></dt><dd><span class="en">Fictional business, portfolio concept</span><span class="pt">Empresa fictícia, projeto de portfólio</span></dd></div>
+        <div><dt><span class="en">Scope</span><span class="pt">Escopo</span></dt><dd><span class="en">Strategy, visual design, copywriting, front-end development</span><span class="pt">Estratégia, design visual, textos e desenvolvimento</span></dd></div>
+        <div><dt><span class="en">Built with</span><span class="pt">Tecnologia</span></dt><dd><span class="en">HTML, CSS and JavaScript, no frameworks</span><span class="pt">HTML, CSS e JavaScript, sem frameworks</span></dd></div>
+        <div><dt><span class="en">Audience</span><span class="pt">Público</span></dt><dd><span class="en">Homeowners, property managers and HOAs</span><span class="pt">Donos de casas, administradores de imóveis e condomínios</span></dd></div>
+      </dl>
+      <div class="cover-img"><img src="images/cover.jpg" width="1920" height="1200" alt="The Evergreen Tree Care homepage shown on a laptop and a phone"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap narrow body">
+      <p class="eyebrow"><span class="en">The challenge</span><span class="pt">O desafio</span></p>
+      <h2 class="en">Most tree care sites look <em>exactly alike.</em></h2>
+      <h2 class="pt">A maioria dos sites do setor <em>é igual.</em></h2>
+      <p class="en">A stock template, a wall of services and a phone number. They rarely help a nervous homeowner understand what their tree actually needs, and they rarely feel like a business you’d trust near your house.</p>
+      <p class="pt">Um modelo pronto, uma lista de serviços e um telefone. Eles quase nunca ajudam um morador preocupado a entender do que a árvore precisa, e raramente passam a confiança de uma empresa que você deixaria trabalhar perto da sua casa.</p>
+      <p class="en">The brief: a site a professional agency would proudly present to a paying client. Premium and distinctive, with clear calls to action, and <strong>honest</strong>: no invented licenses, awards, reviews or contact details.</p>
+      <p class="pt">O pedido: um site que uma agência profissional apresentaria com orgulho a um cliente pagante. Premium e marcante, com chamadas claras para ação e <strong>honesto</strong>: nada de licenças, prêmios, avaliações ou contatos inventados.</p>
+    </div>
+    <div class="wrap">
+      <div class="cols">
+        <div class="card"><p class="tag"><span class="en">After a storm</span><span class="pt">Depois de uma tempestade</span></p><h3><span class="en">Needs help now</span><span class="pt">Precisa de ajuda já</span></h3><p class="en">On a phone, stressed. The call button is always one tap away, and the site tells them to call instead of filling out a form.</p><p class="pt">No celular e preocupado. O botão de ligar está sempre a um toque, e o site orienta a ligar em vez de preencher formulário.</p></div>
+        <div class="card"><p class="tag"><span class="en">Planning ahead</span><span class="pt">Planejando</span></p><h3><span class="en">Not sure what to ask for</span><span class="pt">Não sabe o que pedir</span></h3><p class="en">A short service finder turns “something’s wrong with my tree” into the right service and a pre-filled estimate request.</p><p class="pt">Um questionário curto transforma “tem algo errado com a minha árvore” no serviço certo e num pedido de orçamento já preenchido.</p></div>
+        <div class="card"><p class="tag"><span class="en">Commercial</span><span class="pt">Comercial</span></p><h3><span class="en">Comparing providers</span><span class="pt">Comparando empresas</span></h3><p class="en">Property managers and HOAs look for process and care. The site shows how jobs are done, without claims it can’t back up.</p><p class="pt">Administradores e condomínios procuram método e cuidado. O site mostra como o trabalho é feito, sem promessas que não pode provar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">Visual identity</span><span class="pt">Identidade visual</span></p>
+        <h2 class="en">Colours taken from <em>the forest floor.</em></h2>
+        <h2 class="pt">Cores tiradas <em>da própria floresta.</em></h2>
+        <p class="en">Deep forest green carries the brand, warm off-white and beige keep it calm and residential, and a single bark-brown accent is saved for the actions that matter: requesting an estimate or calling. Every text colour pair was checked against WCAG AA contrast.</p>
+        <p class="pt">O verde-floresta carrega a marca, o off-white e o bege deixam o visual calmo e residencial, e um único marrom-casca fica reservado para as ações que importam: pedir orçamento ou ligar. Todas as combinações de texto foram conferidas no padrão de contraste WCAG AA.</p>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#1f3a2c"></i><div><b>Forest</b><code>#1F3A2C</code></div></div>
+        <div class="sw"><i style="background:#142820"></i><div><b>Forest deep</b><code>#142820</code></div></div>
+        <div class="sw"><i style="background:#f7f4ee"></i><div><b>Off-white</b><code>#F7F4EE</code></div></div>
+        <div class="sw"><i style="background:#e8dfcf"></i><div><b>Beige</b><code>#E8DFCF</code></div></div>
+        <div class="sw"><i style="background:#8a9a7b"></i><div><b>Sage</b><code>#8A9A7B</code></div></div>
+        <div class="sw"><i style="background:#9a5f2a"></i><div><b>Bark</b><code>#9A5F2A</code></div></div>
+      </div>
+      <div class="type">
+        <div class="spec-type serif"><small><span class="en">Headlines</span><span class="pt">Títulos</span> · Fraunces</small><p class="big">Shape <em>your property.</em></p><p class="en">A soft, old-style serif with real character: it gives the brand warmth and craft instead of a generic corporate look.</p><p class="pt">Uma serifa suave e com personalidade: dá à marca um ar artesanal e acolhedor, em vez de um visual corporativo genérico.</p></div>
+        <div class="spec-type sans"><small><span class="en">Text &amp; interface</span><span class="pt">Texto e interface</span> · Public Sans</small><p class="big">Request an Estimate</p><p class="en">A clear, neutral sans designed for public services. Easy to read at small sizes, on buttons, forms and phones.</p><p class="pt">Uma fonte limpa e neutra, criada para serviços públicos. Fácil de ler em tamanhos pequenos, em botões, formulários e celulares.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow body" style="margin-bottom:clamp(40px,6vw,72px)">
+        <p class="eyebrow"><span class="en">Key features</span><span class="pt">Principais recursos</span></p>
+        <h2 class="en">Interactive where it <em>helps the visitor decide.</em></h2>
+        <h2 class="pt">Interativo onde isso <em>ajuda o visitante a decidir.</em></h2>
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3><span class="en">Service finder</span><span class="pt">Descobridor de serviço</span></h3>
+          <p class="en" style="color:var(--muted)">Two or three questions, answered with a tap, each option illustrated with a photo of the situation so visitors recognise their own.</p>
+          <p class="pt" style="color:var(--muted)">Duas ou três perguntas respondidas com um toque, cada opção com uma foto da situação para o visitante reconhecer a sua.</p>
+          <ul class="en"><li>Seven possible outcomes, each with its own next step</li><li>Emergencies lead straight to a call button and a safety note</li><li>One tap pre-fills the estimate form with the answers</li></ul>
+          <ul class="pt"><li>Sete resultados possíveis, cada um com seu próximo passo</li><li>Emergências levam direto ao botão de ligar e a um aviso de segurança</li><li>Um toque preenche o formulário de orçamento com as respostas</li></ul>
+        </div>
+        <div class="plate"><img src="images/finder.jpg" width="1920" height="1200" loading="lazy" alt="The service finder on a laptop and a phone, with photo options for each tree problem"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="txt">
+          <h3><span class="en">Project gallery</span><span class="pt">Galeria de trabalhos</span></h3>
+          <p class="en" style="color:var(--muted)">Filters by type of work, and a full-screen viewer with a short note explaining how each job is done.</p>
+          <p class="pt" style="color:var(--muted)">Filtros por tipo de trabalho e uma visualização em tela cheia com uma nota curta explicando como cada serviço é feito.</p>
+          <ul class="en"><li>Arrows, thumbnails, keyboard and swipe navigation</li><li>Opens filtered from the service finder’s results</li><li>Every photo credited, and labelled as representative</li></ul>
+          <ul class="pt"><li>Navegação por setas, miniaturas, teclado e deslize</li><li>Abre já filtrada a partir dos resultados do descobridor</li><li>Toda foto tem crédito e aviso de que é ilustrativa</li></ul>
+        </div>
+        <div class="plate"><img src="images/gallery.jpg" width="1920" height="1200" loading="lazy" alt="The project gallery's full-screen photo viewer on a laptop, and the filterable gallery on a phone"></div>
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3><span class="en">Built for phones first</span><span class="pt">Pensado primeiro para o celular</span></h3>
+          <p class="en" style="color:var(--muted)">Most people searching for tree help are on a phone, often outside looking at the tree.</p>
+          <p class="pt" style="color:var(--muted)">Quem procura ajuda com árvores normalmente está no celular, muitas vezes do lado de fora, olhando para a árvore.</p>
+          <ul class="en"><li>A call / estimate bar appears once the visitor scrolls past the top</li><li>Swipeable testimonials and gallery</li><li>A form that explains each mistake in plain words</li></ul>
+          <ul class="pt"><li>Uma barra de ligar / orçamento aparece depois do topo da página</li><li>Depoimentos e galeria que deslizam com o dedo</li><li>Um formulário que explica cada erro com palavras simples</li></ul>
+        </div>
+        <div class="plate"><img src="images/mobile.jpg" width="1920" height="1200" loading="lazy" alt="Four phone screens: the homepage, a service finder result, the photo viewer and the testimonials"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">The whole page</span><span class="pt">A página inteira</span></p>
+        <h2 class="en">From first impression <em>to estimate request.</em></h2>
+        <h2 class="pt">Da primeira impressão <em>ao pedido de orçamento.</em></h2>
+        <p class="en">Header, hero, services, why choose us, service finder, gallery, service area, testimonials, FAQ, estimate form and footer, in one continuous story.</p>
+        <p class="pt">Cabeçalho, abertura, serviços, diferenciais, descobridor de serviço, galeria, área atendida, depoimentos, perguntas frequentes, formulário e rodapé, numa história contínua.</p>
+      </div>
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span>evergreen-tree-care · demo</span></div>
+        <div class="viewport" tabindex="0" aria-label="Full-page screenshot of the website, scrollable">
+          <img src="images/full-page.jpg" width="1200" height="8017" loading="lazy" alt="The complete Evergreen Tree Care homepage from top to bottom">
+        </div>
+      </div>
+      <p class="hint"><span class="en">Scroll inside the window to see the full page.</span><span class="pt">Role dentro da janela para ver a página inteira.</span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">Behind the scenes</span><span class="pt">Nos bastidores</span></p>
+        <h2 class="en">Quality you don’t see, <em>but feel.</em></h2>
+        <h2 class="pt">Qualidade que não se vê, <em>mas se sente.</em></h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>0</b><span class="en">frameworks or libraries: plain HTML, CSS and JavaScript that any developer can maintain</span><span class="pt">frameworks ou bibliotecas: HTML, CSS e JavaScript simples, que qualquer desenvolvedor mantém</span></div>
+        <div class="stat"><b>58</b><span class="en">automated checks, run in a real browser at phone, tablet and desktop sizes</span><span class="pt">verificações automáticas num navegador real, em tamanhos de celular, tablet e computador</span></div>
+        <div class="stat"><b>AA</b><span class="en">colour contrast on every text pairing, plus full keyboard and screen-reader support</span><span class="pt">de contraste em todos os textos, além de navegação completa por teclado e leitor de tela</span></div>
+        <div class="stat"><b>2–3</b><span class="en">sizes of every photo in modern WebP, so phones never download desktop images</span><span class="pt">tamanhos de cada foto no formato moderno WebP, para o celular nunca baixar imagens de computador</span></div>
+      </div>
+      <div class="honest">
+        <div class="en"><b>Honest by design.</b> The business is fictional. The phone number comes from the 555-01XX range reserved for fiction, and the email uses a reserved example domain. Both are labelled as placeholders.</div>
+        <div class="pt"><b>Honesto por princípio.</b> A empresa é fictícia. O telefone é da faixa 555-01XX, reservada para ficção, e o e-mail usa um domínio de exemplo. Os dois estão marcados como provisórios.</div>
+        <div class="en"><b>No fake proof.</b> Testimonials are clearly marked as samples, there are no invented licenses or awards, and every photo is open-licensed and credited.</div>
+        <div class="pt"><b>Sem provas falsas.</b> Os depoimentos estão marcados como exemplos, não há licenças nem prêmios inventados, e todas as fotos têm licença livre e crédito.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">See it working</span><span class="pt">Veja funcionando</span></p>
+      <h2 class="en">Click through it <em>yourself.</em></h2>
+      <h2 class="pt">Experimente <em>você mesmo.</em></h2>
+      <div class="btns">
+        <a class="btn primary" href="../"><span class="en">Open the live site</span><span class="pt">Abrir o site</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="en">Evergreen Tree Care is a fictional business created for a portfolio demonstration.</span>
+    <span class="pt">Evergreen Tree Care é uma empresa fictícia criada para demonstração de portfólio.</span>
+    <span class="en">Photos: Wikimedia Commons contributors, credited on the live site. Fonts: Fraunces, Public Sans (SIL OFL).</span>
+    <span class="pt">Fotos: colaboradores do Wikimedia Commons, com créditos no site. Fontes: Fraunces e Public Sans (SIL OFL).</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-lang]");
+  const titles = { en: "Evergreen Tree Care · Case Study", pt: "Evergreen Tree Care · Estudo de caso" };
+  function setLang(lang) {
+    root.lang = lang;
+    document.title = titles[lang];
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("case-lang", lang); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("case-lang"); } catch (e) {}
+  const guess = (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en";
+  setLang(saved === "en" || saved === "pt" ? saved : guess);
+  buttons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+}
+</script>
+</body>
+</html>
